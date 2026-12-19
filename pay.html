@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>確認訂單與付款｜玄樞閣</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/v20.css">
+  <link rel="stylesheet" href="assets/v21-offer.css">
+  <meta name="theme-color" content="#0E0B08">
+  <link rel="icon" href="assets/img/logo.png">
+  <script src="assets/config.js"></script>
+  <script src="assets/v20.js"></script>
+</head>
+<body class="payp pay21">
+  <div class="of-bg-wrap" aria-hidden="true">
+    <div class="of-bg-img"></div>
+    <div class="of-bg-vignette"></div>
+  </div>
+
+  <header class="of-header">
+    <div class="of-header-in">
+      <a class="of-back" href="preview.html" aria-label="返回方案頁">‹</a>
+      <img class="logo" src="assets/img/logo.png" alt="玄樞閣">
+      <span class="bn">玄樞閣</span>
+      <span class="sp"></span>
+      <a class="lk" href="chat.html?act=4">修改生辰</a>
+    </div>
+  </header>
+
+  <main class="of-main">
+    <section class="of-card is-gold">
+      <div class="of-eyebrow">確認訂單</div>
+      <h1 class="of-h1" style="margin-bottom:16px">解鎖你的《玄樞閣完整命書》</h1>
+
+      <div class="of-ord-row">
+        <img src="assets/img/sample_redacted_01_cover.jpg" alt="福伯命書封面排版示意">
+        <div>
+          <b>玄樞閣完整命書</b>
+          <div class="sub">完整 29 頁精編・深墨暖金手機精排版・永久保存</div>
+          <div class="sub" id="who" style="color:var(--of-gold)"></div>
+        </div>
+        <a href="chat.html?act=4">修改</a>
+      </div>
+
+      <div style="margin-top:16px">
+        <label class="of-input-label" for="em">命書寄送電子信箱</label>
+        <input id="em" class="of-input" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+        <p id="emh" style="min-height:18px;margin-top:6px;font-size:12.5px;color:var(--of-gold)"></p>
+      </div>
+      <div style="margin-top:10px">
+        <label class="of-input-label" for="ph">聯絡手機（選填，僅供訂單聯絡）</label>
+        <input id="ph" class="of-input" type="tel" placeholder="0912345678（可留空）" autocomplete="tel" inputmode="tel" maxlength="10">
+      </div>
+    </section>
+
+    <section class="of-card is-gold">
+      <div class="of-eyebrow">費用明細</div>
+      <div class="of-bill" id="billBox"></div>
+      <div id="lineCouponSlot"></div>
+      <div id="addonsSlot"></div>
+      <div class="of-bill-total">
+        <span>本次應付總額</span>
+        <b id="totalAmt">NT$990</b>
+      </div>
+      <div id="savedNote" style="text-align:right;font-size:12.5px;color:#7EF5AA;margin-top:4px;min-height:18px"></div>
+
+      <div class="of-pay-btns">
+        <a class="of-cta-btn" id="go" href="processing.html" style="margin-top:0">信用卡付款（VISA / Master / JCB）</a>
+        <a class="of-pay-sec" id="gocvs" href="processing.html?pay=cvs">超商代碼繳費</a>
+      </div>
+
+      <ul class="of-trust">
+        <li>付款後 24 小時內將完整 29 頁精編命書寄至信箱，未如期交付全額退款</li>
+        <li>綠界科技 ECPay 加密金流・一次付清・無自動續訂</li>
+        <li>書上資料與你填寫不符免費重出；查到更精確時辰免費補排一次</li>
+      </ul>
+      <p class="of-legal">付款即表示同意<a href="terms.html">服務條款</a>與<a href="refund.html">退款說明</a></p>
+    </section>
+  </main>
+
+  <footer class="of-footer">
+    <div class="of-footer-lk">
+      <a href="lookup.html">訂單查詢</a>
+      <a href="addtime.html">補時辰</a>
+      <a href="terms.html">服務條款</a>
+      <a href="privacy.html">隱私權政策</a>
+      <a href="refund.html">退款說明</a>
+    </div>
+    <div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div>
+    <div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div>
+    <div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div>
+  </footer>
+
+<script>
+(function(){
+  var O = XS.getOrDemo();
+  var $ = function(i){ return document.getElementById(i); };
+  $('who').textContent = O.name + '・' + XS.fmtBirth(O) + (O.city ? '・' + O.city : '');
+
+  if (O.email) $('em').value = O.email;
+  if (O.phone && $('ph')) $('ph').value = O.phone;
+  if ($('ph')) $('ph').addEventListener('input', function(){ O.phone = this.value.trim(); XS.save(O); });
+  var TYPO = {'gamil.com':'gmail.com','gmial.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmai.com':'gmail.com','yaho.com.tw':'yahoo.com.tw','yahoo.com.tw':'yahoo.com.tw','hotmial.com':'hotmail.com','outlok.com':'outlook.com'};
+  function checkEmail(){
+    var v = $('em').value.trim();
+    O.email = v;
+    XS.save(O);
+    if (!v) { $('emh').textContent = ''; return; }
+    if (!/^\S+@\S+\.\S+$/.test(v)) { $('emh').textContent = '信箱格式好像少了什麼'; return; }
+    var d = v.split('@')[1].toLowerCase();
+    if (TYPO[d]) $('emh').innerHTML = '是不是 <button type="button" id="emfix" data-d="' + TYPO[d] + '" style="background:none;border:0;color:#FAF5EC;text-decoration:underline;cursor:pointer">' + TYPO[d] + '</button>？';
+    else $('emh').textContent = '';
+  }
+  $('em').addEventListener('input', checkEmail);
+  $('emh').addEventListener('click', function(e){
+    var b = e.target.closest('#emfix');
+    if (!b) return;
+    $('em').value = $('em').value.trim().split('@')[0] + '@' + b.dataset.d;
+    checkEmail();
+  });
+
+  var lineSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>';
+
+  function draw() {
+    var cp = XS.coupon();
+    var b2 = XS.addon('b2');
+    var aq = XS.addon('q');
+    var tot = XS.total20();
+
+    var billHtml =
+      '<div class="of-bill-ln"><span>原價</span><s>NT$1,490</s></div>' +
+      '<div class="of-bill-ln"><span>首波結緣價（至 2027/1/31）</span><span>NT$990</span></div>';
+    if (cp) {
+      billHtml += '<div class="of-bill-ln"><span>LINE 首購折價券 <button type="button" id="rmCpn" class="of-coupon-rm" style="margin-left:6px">移除</button></span><span class="save">−NT$300</span></div>';
+    }
+    if (b2) billHtml += '<div class="of-bill-ln"><span>加購・第二本合看</span><span>+NT$499</span></div>';
+    if (aq) billHtml += '<div class="of-bill-ln"><span>加購・單題深入問事</span><span>+NT$299</span></div>';
+    $('billBox').innerHTML = billHtml;
+
+    if (!cp) {
+      $('lineCouponSlot').innerHTML =
+        '<div class="of-line-box" style="margin-top:14px">' +
+          '<div class="of-line-title" style="font-size:13.5px">還沒領首購折價券？加入官方 LINE 立即領取</div>' +
+          '<button type="button" class="of-line-btn linebtn20" id="payClaimBtn" style="min-height:48px;font-size:14.5px">' +
+            lineSvg + '<span>加入官方 LINE 領首購折價券（@xuanshuge）</span>' +
+          '</button>' +
+        '</div>';
+      $('payClaimBtn').onclick = function(){ XS.coupon(true); draw(); };
+    } else {
+      $('lineCouponSlot').innerHTML = '';
+      $('rmCpn').onclick = function(){ XS.coupon(false); draw(); };
+    }
+
+    $('addonsSlot').innerHTML =
+      '<div class="of-addons" style="margin-top:14px">' +
+        '<div class="of-addons-h">加購項目（可自由勾選）</div>' +
+        '<label class="of-addon' + (b2 ? ' is-on' : '') + '">' +
+          '<input type="checkbox" id="pB2"' + (b2 ? ' checked' : '') + '>' +
+          '<div class="of-addon-txt"><b>第二本合看</b><span>給家人或伴侶，兩本對照看</span></div>' +
+          '<span class="of-addon-pr">+NT$499</span>' +
+        '</label>' +
+        '<label class="of-addon' + (aq ? ' is-on' : '') + '">' +
+          '<input type="checkbox" id="pQ"' + (aq ? ' checked' : '') + '>' +
+          '<div class="of-addon-txt"><b>單題深入問事</b><span>挑一件最想問的事，深入拆解</span></div>' +
+          '<span class="of-addon-pr">+NT$299</span>' +
+        '</label>' +
+      '</div>';
+
+    $('pB2').onchange = function(e){ XS.addon('b2', e.target.checked); draw(); };
+    $('pQ').onchange = function(e){ XS.addon('q', e.target.checked); draw(); };
+
+    $('totalAmt').textContent = 'NT$' + tot.toLocaleString('en-US');
+    $('savedNote').textContent = cp ? '✓ 已折抵 NT$300 首購折價券' : '';
+
+    var qs = cp ? 'coupon=1' : '';
+    $('go').href = 'processing.html' + (qs ? '?' + qs : '');
+    $('gocvs').href = 'processing.html?pay=cvs' + (qs ? '&' + qs : '');
+  }
+
+  draw();
+})();
+</script>
+</body>
+</html>

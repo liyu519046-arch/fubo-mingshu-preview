@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>查詢訂單｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="assets/v4.css"><link rel="stylesheet" href="assets/v20-sec.css"><link rel="stylesheet" href="assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="assets/config.js"></script><script src="assets/v4.js"></script><script src="assets/v3-pages.js"></script><link rel="icon" href="assets/img/logo.png"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap fm">
+ <div class="pgh"><h1>查詢訂單</h1><p>輸入下單的 Email 和訂單編號。訂單編號在付款完成信裡。</p></div>
+ <div class="say2"><img class="av" src="assets/img/logo.png" alt="福伯"><div class="bb">你的書寫到哪了？我幫你看看。</div></div>
+ <div class="alert" id="nf"><b>！</b><span>查不到這筆訂單。確認 Email 和訂單編號有沒有打錯，或加官方 LINE @xuanshuge 問玄樞閣。</span></div>
+ <form id="lf" novalidate>
+  <label class="fld" id="fE"><span>Email</span><input id="lE" type="email" placeholder="下單時填的 Email" autocomplete="email"><div class="er">請輸入正確的 Email</div></label>
+  <label class="fld" id="fN"><span>訂單編號</span><input id="lN" type="text" inputmode="numeric" placeholder="例如 2026121600001"><div class="er">請輸入訂單編號</div></label>
+  <button class="btn" type="submit" style="margin-top:18px">查詢</button>
+ </form>
+ <div id="res" style="display:none">
+  <div class="grp"><h3>訂單 <span class="mono" data-o="orderNo" style="margin-left:4px"></span></h3>
+   <div class="rw"><span>稱呼</span><b data-o="name"></b></div>
+   <div class="rw"><span>付款方式</span><b id="rp"></b></div>
+   <div class="rw"><span>狀態</span><b id="rs"></b></div></div>
+  <div class="grp"><h3>進度</h3><ul class="tl" id="rt"></ul></div>
+  <div style="display:grid;gap:8px;margin-top:16px" id="ra"></div>
+ </div>
+ <a class="lnk" href="addtime.html" style="margin-top:8px">查到時辰了？補時辰重新出書</a>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},q=XP.q,o=XP.o();
+ var ST={pending:{s:0,t:'等待繳費',ft:['等待繳費','超商繳完，福伯馬上開始'],a:[['查看繳費資料','success.html?state=wait','btn']]},
+  paid:{s:1,t:'已付款',a:[['查看製作進度','making.html?step=0','btn ghost sm']]},
+  making:{s:2,t:'製作中',a:[['查看製作進度','making.html','btn']]},
+  done:{s:4,t:'已完成',a:[['補時辰重新出書','addtime.html','btn ghost sm']]}};
+ var S=[['已付款','付款完成，排入製作'],['製作中','排盤、寫書，{{交付天數}}內完成'],['已完成','已寄 Email，可線上閱讀、下載 PDF']];
+ function show(k){var nf=$('nf');if(k==='notfound'){nf.classList.add('on');$('res').style.display='none';return}
+  nf.classList.remove('on');var c=ST[k];$('res').style.display='block';$('rp').textContent=k==='pending'?'超商代碼':XP.PM[o.pay];$('rs').textContent=c.t;
+  var rows=k==='pending'?[['等待繳費','超商繳完，福伯馬上開始'],S[1],S[2]]:S;var cur=k==='pending'?0:k==='paid'?0:k==='making'?1:3;
+  $('rt').innerHTML=rows.map(function(a,i){var cl=(k==='done')?'done':(i<cur?'done':i===cur?'now':'todo');return '<li class="'+cl+'"><span class="dot">'+(cl==='done'?'✓':'')+'</span><b>'+a[0]+'</b><small>'+a[1]+'</small></li>'}).join('');
+  $('ra').innerHTML=c.a.map(function(a){return '<a class="'+a[2]+'" href="'+a[1]+'">'+a[0]+'</a>'}).join('')}
+ var st=q.get('status');if(st&&(ST[st]||st==='notfound')){$('lE').value=o.email;$('lN').value=o.orderNo;show(st)}
+ $('lf').addEventListener('submit',function(e){e.preventDefault();var e1=/.+@.+\..+/.test($('lE').value.trim()),n1=!!$('lN').value.trim();$('fE').classList.toggle('bad',!e1);$('fN').classList.toggle('bad',!n1);if(!e1||!n1)return;XS.track('lookup_submit');show($('lN').value.trim()==='0'?'notfound':'making')});
+})();
+</script>
+</body></html>

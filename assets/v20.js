@@ -151,7 +151,7 @@ XS.share=function(o){var W=1080,H=1920,c=document.createElement('canvas');c.widt
   c.toBlob(function(bl){var u=URL.createObjectURL(bl),file;try{file=new File([bl],'福伯看這件事.png',{type:'image/png'})}catch(e){}
    XS.sheet('<h3>存成圖片</h3><img class="shr" src="'+u+'" alt="分享圖 9:16"><div class="acts mt16"><button class="btn ig" id="shrGo">分享到 IG／LINE</button><a class="btn sec" href="'+u+'" download="福伯看這件事.png">下載圖片</a></div><p class="t-cap mt8" style="text-align:center">9:16 限動尺寸，手機也可以長按圖片存到相簿</p><button class="btn txt mt8" data-close style="width:100%">關閉</button>');
    var g=document.getElementById('shrGo');if(g)g.onclick=function(){if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){})}else{var a=document.createElement('a');a.href=u;a.download='福伯看這件事.png';document.body.appendChild(a);a.click();a.remove();XS.toast&&XS.toast('已存下圖片，打開 IG 或 LINE 選這張')}}},'image/png')}
- var go=function(){var lg=new Image();lg.onload=function(){draw(lg)};lg.onerror=function(){draw(null)};lg.src='assets/img/logo.png'};
+ var go=function(){var lg=new Image();lg.onload=function(){draw(lg)};lg.onerror=function(){draw(null)};lg.src='assets/img/logo_official.png'};
  (document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go())};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(b){e.preventDefault();XS.share({text:b.dataset.share,src:b.dataset.src,tag:b.dataset.tag,big:b.dataset.big})}});
 })();
@@ -255,7 +255,7 @@ XS.cardBlob=function(C,nm,cb){var d=XS.cardData(C,nm),W=1080,H=1920,c=document.c
  x.font='500 44px '+F;x.fillStyle='#2E2E2E';x.fillText(d.line,140,1540);
  var lg=new Image();function fin(){x.fillStyle='#111';x.fillRect(0,H-220,W,220);if(lg.complete&&lg.naturalWidth){x.save();x.beginPath();x.arc(160,H-110,60,0,7);x.clip();x.drawImage(lg,100,H-170,120,120);x.restore()}
   x.fillStyle='#fff';x.font='800 46px '+F;x.fillText('玄樞閣・玄樞閣完整命書',250,H-120);x.font='500 32px '+F;x.fillStyle='#CFCFCF';x.fillText('免費看你的八字・LINE @xuanshuge',250,H-66);
-  c.toBlob(function(bl){cb(bl)},'image/png')}lg.onload=fin;lg.onerror=fin;lg.src='assets/img/logo.png'};
+  c.toBlob(function(bl){cb(bl)},'image/png')}lg.onload=fin;lg.onerror=fin;lg.src='assets/img/logo_official.png'};
 XS.bindChartCard=function(C,nm){var a=document.getElementById('ccSave'),b=document.getElementById('ccLine');if(!a)return;
  function file(bl){try{return new File([bl],nm+'的四柱.png',{type:'image/png'})}catch(e){return null}}
  function dl(u){var l=document.createElement('a');l.href=u;l.download=nm+'的四柱.png';document.body.appendChild(l);l.click();l.remove()}

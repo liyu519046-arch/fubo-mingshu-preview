@@ -238,3 +238,6 @@ body.ink-ver .of-header{
   letter-spacing:.12em;
   color:rgba(212,168,83,.68);
 }
+
+/* 官方定案 LOGO 取代文字印章（2026-12-20） */
+img.ink-seal{display:block;margin:0 auto 12px;padding:0;border:0;background:none;object-fit:contain;width:48px;height:48px;border-radius:12px;box-shadow:0 0 22px rgba(228,194,128,.35)}

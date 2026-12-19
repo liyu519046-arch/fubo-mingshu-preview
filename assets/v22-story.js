@@ -361,7 +361,7 @@ function setupIntro(){
   var isChat = /chat\.html$/.test(location.pathname);
   var q = new URLSearchParams(location.search);
   var f = q.get('focus'); if(f){ S.topic = FOCUS_ALIAS[f] || (XS.QQ[f] ? f : S.topic); }
-  var skipIntro = isChat || q.get('intro') === '0' || q.get('act');
+  var skipIntro = isChat || q.get('intro') === '0' || q.get('act') || !!document.getElementById('inkIntro');
   if(skipIntro){ intro.classList.add('hide'); beginStory(); return; }
   var v = $('#stVideo');
   v.muted = true;
@@ -370,11 +370,7 @@ function setupIntro(){
   setTimeout(function(){ if(v.readyState === 0) intro.classList.add('ended'); }, 6000);
   $('#stSkip').addEventListener('click', endIntro);
   $('#stEnter').addEventListener('click', endIntro);
-  $('#stSnd').addEventListener('click', function(){
-    v.muted = !v.muted;
-    this.innerHTML = v.muted ? SND_OFF : SND_ON;
-    this.setAttribute('aria-label', v.muted ? '開啟聲音' : '關閉聲音');
-    if(!v.muted){ var pp = v.play(); if(pp && pp.catch) pp.catch(function(){}); }
+  $('#stSnd').addEventListener('click', function(){ if(window.XS_BGM){ window.XS_BGM.toggle(); } }); }
   });
 }
 var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';

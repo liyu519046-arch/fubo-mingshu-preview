@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>命書製作中｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="../assets/v4.css"><link rel="stylesheet" href="../assets/v20-sec.css"><link rel="stylesheet" href="../assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="../assets/config.js"></script><script src="../assets/v4.js"></script><script src="../assets/v3-pages.js"></script><link rel="icon" href="../assets/img/logo.png">  <link rel="stylesheet" href="assets/ink-theme.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="../assets/img/logo.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap">
+ <div class="stepbar"><span class="on">聊聊</span><span class="on">試看</span><span class="on">付款</span><span class="on">收書</span></div>
+ <div class="pgh"><div class="status sp" style="margin:18px 0 14px"></div><h1>你的命書製作中</h1><p>預計最晚 <b data-eta></b> 寄到 <b data-o="email"></b></p></div>
+ <div class="say2"><img class="av" src="../assets/img/logo.png" alt="福伯"><div class="bb">排好你的盤，一章一章寫。寫好了，第一個通知你。</div></div>
+ <div class="grp"><h3>製作進度</h3>
+  <ul class="tl" id="mk"></ul></div>
+ <div class="grp"><div class="ec"><img src="../assets/img/sample_redacted_01_cover.jpg" alt="命書封面" style="border-radius:4px;object-fit:cover"><div><div class="n">玄樞閣完整命書・完整 29 頁精編</div><div class="m"><span data-o="name"></span>・<span data-o="birth"></span></div></div></div></div>
+ <div style="display:grid;gap:8px;margin-top:16px"><a class="btn ghost sm" href="lookup.html?status=making">查詢訂單進度</a><a class="btn ghost sm" href="addtime.html">我查到時辰了，補上去</a></div>
+ <div class="grp"><h3>等不及想問？</h3><div class="help"><img src="../assets/img/line_qr.png" alt="玄樞閣官方 LINE QR 碼"><div><div class="t">官方 LINE ID</div><div class="id">@xuanshuge</div><div class="d">超過預計時間還沒收到，LINE 找客服。</div></div></div></div>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var s=+(XP.q.get('step')||2),A=[['排好四柱和大運','日主、十神、五行分布都算好了'],['寫卷首、九章和終章','我是誰、錢、工作、感情、家人、身體、搬家、十年大運、處方擇日'],['整本校對','前後對照你的資料，檢查有沒有錯字'],['寄出','Email 通知你，閱讀頁同步打開']];
+ document.getElementById('mk').innerHTML=A.map(function(a,i){return '<li class="'+(i<s?'done':i===s?'now':'todo')+'"><span class="dot">'+(i<s?'✓':'')+'</span><b>'+a[0]+'</b><small>'+a[1]+'</small></li>'}).join('')})();
+</script>
+<script src="../assets/bgm.js"></script>
+</body></html>

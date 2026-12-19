@@ -1,0 +1,240 @@
+/* 玄樞閣・潮流水墨宣紙暖金主題（獨立水墨畫風版 /ink/） */
+:root{
+  --ink-bg:#11100F;
+  --ink-paper:#171513;
+  --ink-gold:#D4A853;
+  --ink-gold-soft:#EDD39B;
+  --ink-red:#B93B2F;
+  --ink-text:#F2EBE0;
+  --ink-muted:#A89F92;
+  --ink-line:rgba(212,168,83,.26);
+}
+
+/* 基礎深墨宣紙質地（不使用 SVG 假插畫，純暗紙微紋與漸層） */
+body.ink-ver{
+  background-color:var(--ink-bg);
+  color:var(--ink-text);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(212,168,83,.06), transparent 52%),
+    radial-gradient(ellipse at 82% 84%, rgba(185,59,47,.05), transparent 48%),
+    linear-gradient(180deg, #141210 0%, #0E0D0C 100%);
+}
+
+/* 水墨慢推鏡微動效（Ken Burns + 淡入墨韻） */
+body.ink-ver .st-bgimg{
+  transition:opacity 1.15s cubic-bezier(.22,1,.36,1), transform 14s ease-out;
+  transform:scale(1.02);
+  filter:contrast(1.03) saturate(.96);
+}
+body.ink-ver .st-bgimg.on{
+  transform:scale(1.09);
+}
+body.ink-ver .st-grade{
+  background:
+    linear-gradient(180deg,
+      rgba(14,13,12,.76) 0%,
+      rgba(14,13,12,.14) 26%,
+      rgba(14,13,12,.22) 52%,
+      rgba(14,13,12,.88) 78%,
+      rgba(14,13,12,.97) 100%);
+}
+body.ink-ver .st-glow{
+  background:radial-gradient(circle at 50% 42%, rgba(212,168,83,.11), transparent 62%);
+}
+
+/* 水墨劇情卡片：深墨宣紙感＋暖金細框＋硃砂點睛 */
+body.ink-ver .st-storycard,
+body.ink-ver .of-card{
+  background:rgba(18,16,14,.78);
+  border:1px solid var(--ink-line);
+  box-shadow:0 22px 54px rgba(0,0,0,.62), inset 0 0 0 1px rgba(212,168,83,.07);
+}
+body.ink-ver .st-eyebrow,
+body.ink-ver .of-eyebrow{
+  color:var(--ink-gold);
+  position:relative;
+  padding-left:12px;
+}
+body.ink-ver .st-eyebrow::before,
+body.ink-ver .of-eyebrow::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:4px;
+  height:12px;
+  border-radius:1px;
+  background:var(--ink-red);
+}
+body.ink-ver .st-title,
+body.ink-ver .of-h1,
+body.ink-ver .of-h2{
+  font-family:'Noto Serif TC', var(--serif, Georgia, serif);
+  letter-spacing:.04em;
+  color:#F7EFE1;
+}
+body.ink-ver .st-cta,
+body.ink-ver .of-cta-btn,
+body.ink-ver .of-sticky-btn{
+  background:linear-gradient(135deg, #D9B061 0%, #B88738 100%);
+  color:#14100C;
+  box-shadow:0 12px 30px rgba(212,168,83,.26);
+}
+body.ink-ver .of-badge{
+  background:rgba(185,59,47,.18);
+  border:1px solid rgba(185,59,47,.52);
+  color:#F3C6BE;
+}
+body.ink-ver .of-bg-img{
+  background-image:url('img/ink_act5_qimen.jpg') !important;
+  opacity:.24 !important;
+  filter:none !important;
+}
+body.ink-ver .of-header{
+  background:rgba(16,14,12,.88);
+  border-bottom:1px solid rgba(212,168,83,.2);
+}
+
+/* ===== 水墨版專屬電影感開場浮層（無影片，純雙圖慢推鏡＋墨煙微動效） ===== */
+.ink-intro{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#0E0D0C;
+  overflow:hidden;
+  transition:opacity .95s ease, visibility .95s ease;
+}
+.ink-intro.out{opacity:0;pointer-events:none}
+.ink-intro.hide{display:none}
+.ink-intro-slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center 38%;
+  opacity:0;
+  transform:scale(1.03);
+  transition:opacity 1.8s ease, transform 12s ease-out;
+}
+.ink-intro-slide.is-on{
+  opacity:1;
+  transform:scale(1.11);
+}
+.ink-intro-veil{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(212,168,83,.08), transparent 58%),
+    linear-gradient(180deg, rgba(12,11,10,.72) 0%, rgba(12,11,10,.16) 32%, rgba(12,11,10,.52) 66%, rgba(12,11,10,.96) 100%);
+}
+.ink-intro-mist{
+  position:absolute;
+  inset:-15%;
+  background:
+    radial-gradient(ellipse at 25% 65%, rgba(232,224,210,.07), transparent 45%),
+    radial-gradient(ellipse at 75% 40%, rgba(212,168,83,.07), transparent 42%);
+  animation:inkMistDrift 16s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes inkMistDrift{
+  0%{transform:translate3d(-3%, 1%, 0) scale(1)}
+  100%{transform:translate3d(3%, -2%, 0) scale(1.06)}
+}
+.ink-intro-bar{
+  position:absolute;
+  top:calc(14px + env(safe-area-inset-top));
+  left:14px;
+  right:14px;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.ink-intro-bar-r{display:flex;align-items:center;gap:8px}
+.ink-pill{
+  display:inline-flex;
+  align-items:center;
+  height:32px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid rgba(212,168,83,.32);
+  background:rgba(15,13,11,.68);
+  color:#EED8A8;
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  letter-spacing:.05em;
+}
+.ink-intro-body{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:4;
+  padding:0 22px calc(32px + env(safe-area-inset-bottom));
+  max-width:460px;
+  margin:0 auto;
+  text-align:center;
+}
+.ink-seal{
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:6px;
+  border:1.5px solid #B93B2F;
+  background:rgba(185,59,47,.16);
+  color:#E87D72;
+  font-family:'Noto Serif TC', serif;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:12px;
+  box-shadow:0 0 18px rgba(185,59,47,.25);
+}
+.ink-intro-k{
+  font-size:11.5px;
+  letter-spacing:.32em;
+  color:var(--ink-gold);
+  margin-bottom:8px;
+}
+.ink-intro-h{
+  font-family:'Noto Serif TC', serif;
+  font-size:30px;
+  line-height:1.34;
+  font-weight:700;
+  color:#FAF2E4;
+  letter-spacing:.08em;
+  margin:0 0 10px;
+  text-shadow:0 4px 24px rgba(0,0,0,.7);
+}
+.ink-intro-p{
+  font-size:14.5px;
+  line-height:1.78;
+  color:rgba(242,235,224,.82);
+  margin:0 0 22px;
+}
+.ink-enter-btn{
+  width:100%;
+  max-width:290px;
+  height:52px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg, #E2BD72 0%, #B88738 100%);
+  color:#14100C;
+  font-family:'Noto Serif TC', serif;
+  font-size:16.5px;
+  font-weight:700;
+  letter-spacing:.18em;
+  cursor:pointer;
+  box-shadow:0 14px 36px rgba(212,168,83,.32), 0 0 0 1px rgba(255,235,190,.35) inset;
+}
+.ink-intro-note{
+  margin-top:12px;
+  font-size:11.5px;
+  letter-spacing:.12em;
+  color:rgba(212,168,83,.68);
+}

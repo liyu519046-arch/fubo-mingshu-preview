@@ -133,7 +133,7 @@
       '@keyframes xsBgmBar{0%,100%{height:3px}50%{height:11px}}' +
       '.st-top-actions{justify-self:end;display:flex;align-items:center;gap:6px}' +
       '.st-top-actions .st-lookup{padding:6px 2px}' +
-      '.xs-ver-link{display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:999px;' +
+      '.of-header-in{gap:6px !important;padding:0 10px !important}' +'.of-header .of-back{width:28px !important;font-size:22px}' +'.of-header .bn,.of-header .lk{white-space:nowrap;font-size:14.5px}' +'.of-header .lk{font-size:12px;padding:4px 2px}' +'.of-header .xs-bgm-btn{height:27px;padding:0 8px;font-size:11px;gap:4px}' +'.xs-ver-link{display:inline-flex;align-items:center;height:27px;padding:0 8px;border-radius:999px;' +
       'border:1px solid rgba(228,194,128,.24);background:rgba(16,12,9,.58);color:#E8D3A8;font-size:11px;text-decoration:none;' +
       'white-space:nowrap;letter-spacing:.04em}';
     document.head.appendChild(st);

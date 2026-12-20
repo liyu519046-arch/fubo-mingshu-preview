@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>付款沒有完成｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="assets/v4.css"><link rel="stylesheet" href="assets/v20-sec.css"><link rel="stylesheet" href="assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="assets/config.js"></script><script src="assets/v4.js"></script><script src="assets/v3-pages.js"></script><link rel="icon" href="assets/img/logo_official.png"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo_official.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap">
+ <div class="stepbar"><span class="on">聊聊</span><span class="on">試看</span><span class="on">付款</span><span class="">收書</span></div>
+ <div class="pgh"><div class="status ng">✕</div><h1 id="ft">付款沒有完成</h1><p id="fd">可能是取消了付款、卡片沒通過授權，或網路中斷。資料都還在，不用重填。</p></div>
+ <div class="say2"><img class="av" src="assets/img/logo_official.png" alt="福伯"><div class="bb">沒付成不要緊，資料我都留著，再試一次就好。</div></div>
+ <div class="grp"><div class="rw"><span>訂單編號</span><b class="mono" data-o="orderNo"></b></div><div class="rw"><span>狀態</span><b style="color:var(--red)">尚未付款</b></div><div class="rw tot"><span>應付</span><b>NT$990</b></div></div>
+ <div style="display:grid;gap:8px;margin-top:16px"><a class="btn" href="pay.html">重新付款</a><a class="btn ghost sm" href="pay.html">換一種付款方式</a></div>
+ <a class="lnk" href="confirm.html">回去核對資料</a>
+ <div class="grp"><h3>還是不行？</h3><div class="help"><img src="assets/img/line_qr.png" alt="玄樞閣官方 LINE QR 碼"><div><div class="t">官方 LINE ID</div><div class="id">@xuanshuge</div><div class="d">把畫面截圖傳來，福伯團隊幫你查。</div></div></div></div>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var R={card:['信用卡沒有通過','發卡銀行沒有授權這筆交易。換一張卡，或改用超商代碼。'],cancel:['你取消了付款','沒關係，訂單還留著。準備好再按「重新付款」。'],timeout:['連線中斷了','付款頁沒有回應。確認網路後再試一次；如果卡已被扣款，請別重複付，加 LINE 告訴玄樞閣。']},r=R[XP.q.get('reason')];if(r){document.getElementById('ft').textContent=r[0];document.getElementById('fd').textContent=r[1]}})();
+</script>
+</body></html>

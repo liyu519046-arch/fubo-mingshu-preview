@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>正在前往付款｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="assets/v4.css"><link rel="stylesheet" href="assets/v20-sec.css"><link rel="stylesheet" href="assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="assets/config.js"></script><script src="assets/v4.js"></script><script src="assets/v3-pages.js"></script><link rel="icon" href="assets/img/logo_official.png"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo_official.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap">
+ <div class="stepbar"><span class="on">聊聊</span><span class="on">試看</span><span class="on">付款</span><span class="">收書</span></div>
+ <div style="text-align:center;padding:26px 0 10px"><div class="status sp" style="margin:0 auto 18px"></div><h1 style="font-size:24px">正在前往綠界付款頁</h1><p class="muted" style="margin-top:8px">請不要關閉或重新整理，約 5 秒。</p></div>
+ <div class="grp"><div class="ec"><img src="assets/img/sample_redacted_01_cover.jpg" alt="命書封面" style="border-radius:4px;object-fit:cover"><div><div class="n">玄樞閣完整命書・完整 29 頁精編</div><div class="m"><span data-o="name"></span>・<span data-o="birth"></span></div></div></div></div>
+ <div class="grp"><div class="rw"><span>付款方式</span><b data-o="pay"></b></div><div class="rw tot"><span>應付</span><b id="amt">NT$990</b></div></div>
+ <div class="note2">付款由綠界科技處理，卡號不會經過玄樞閣。付完會自動回到這裡。</div>
+ <a class="lnk" href="pay.html">返回上一步</a>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var q=XP.q,amt=q.get('coupon')?690:990;document.getElementById('amt').textContent='NT$'+amt;
+ if(!q.has('hold'))setTimeout(function(){location.href='success.html'+(q.get('coupon')?'?coupon=1':'')},4000);})();
+</script>
+</body></html>

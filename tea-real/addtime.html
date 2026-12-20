@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>補時辰重新出書｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="assets/v4.css"><link rel="stylesheet" href="assets/v20-sec.css"><link rel="stylesheet" href="assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="assets/config.js"></script><script src="assets/v4.js"></script><script src="assets/v3-pages.js"></script><link rel="icon" href="assets/img/logo_official.png"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo_official.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap fm">
+ <div id="af">
+  <div class="pgh"><h1>補出生時辰，<br>重新出書</h1><p>用完整四柱重新排盤，{{重新出書天數}}內寄新版給你。舊版照樣能看，不加錢。</p></div>
+  <div class="say2"><img class="av" src="assets/img/logo_official.png" alt="福伯"><div class="bb">查到時辰了？給我，我重新排一次。</div></div>
+  <div class="alert" id="ae"><b>！</b><span>Email 和訂單編號對不上，請再確認一次。</span></div>
+  <div class="alert" id="al"><b>！</b><span>這筆訂單已經補過一次時辰了。要再改，加官方 LINE @xuanshuge 找客服。</span></div>
+  <form id="tf" novalidate>
+   <div class="grp" style="padding-bottom:16px"><h3>你的訂單</h3><div style="padding:0 16px">
+    <label class="fld" id="fE"><span>Email</span><input id="aE" type="email" placeholder="下單時填的 Email" autocomplete="email"><div class="er">請輸入正確的 Email</div></label>
+    <label class="fld" id="fN"><span>訂單編號</span><input id="aN" type="text" inputmode="numeric" placeholder="付款完成信裡的編號"><div class="er">請輸入訂單編號</div></label></div></div>
+   <div class="grp" style="padding-bottom:16px"><h3>出生時間</h3><div style="padding:0 16px">
+    <label class="fld" id="fT"><span>幾點出生（24 小時制）</span><input id="aT" type="time"><div class="er">請選出生時間</div></label>
+    <p class="hint2" id="sc"></p></div></div>
+   <p class="hint2" style="margin-top:12px">其他資料照原訂單，不用重填。</p>
+   <button class="btn" type="submit" style="margin-top:14px">送出，重新出書</button>
+  </form>
+ </div>
+ <div id="ad" style="display:none">
+  <div class="pgh"><div class="status ok">✓</div><h1>收到了，<br>重新排盤中</h1><p>新版 {{重新出書天數}}內寄到你的 Email。</p></div>
+  <div class="say2"><img class="av" src="assets/img/logo_official.png" alt="福伯"><div class="bb">時辰收到了。四柱齊了，這回更完整。</div></div>
+  <div class="grp"><div class="rw"><span>訂單編號</span><b class="mono" data-o="orderNo"></b></div><div class="rw"><span>補上的時間</span><b id="at"></b></div><div class="rw"><span>狀態</span><b>製作中（第 2 版）</b></div></div>
+  <div style="display:grid;gap:8px;margin-top:16px"><a class="btn" href="making.html?step=1">查看製作進度</a></div>
+ </div>
+ <a class="lnk" href="lookup.html">回訂單查詢</a>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},q=XP.q,Z='子丑寅卯辰巳午未申酉戌亥';
+ function sc(){var v=$('aT').value;if(!v){$('sc').textContent='';return}var h=+v.split(':')[0],b=Math.floor((h+1)/2)%12;$('sc').textContent='這是'+Z[b]+'時。'}
+ $('aT').addEventListener('input',sc);
+ function done(t){$('af').style.display='none';$('ad').style.display='block';$('at').textContent=t;scrollTo(0,0)}
+ if(q.get('state')==='done')done('14:30（未時）');if(q.get('state')==='error')$('ae').classList.add('on');if(q.get('state')==='limit')$('al').classList.add('on');
+ $('tf').addEventListener('submit',function(e){e.preventDefault();var e1=/.+@.+\..+/.test($('aE').value.trim()),n1=!!$('aN').value.trim(),t1=!!$('aT').value;
+  $('fE').classList.toggle('bad',!e1);$('fN').classList.toggle('bad',!n1);$('fT').classList.toggle('bad',!t1);if(!(e1&&n1&&t1))return;
+  XS.track('addtime_submit');var v=$('aT').value,h=+v.split(':')[0];done(v+'（'+Z[Math.floor((h+1)/2)%12]+'時）')});
+})();
+</script>
+</body></html>

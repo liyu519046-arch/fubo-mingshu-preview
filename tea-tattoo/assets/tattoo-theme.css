@@ -1,0 +1,90 @@
+/* 玄樞閣・台灣傳統刺青風（/tea-tattoo/）：只用既有 4 張 GPT 刺青概念圖當背景，其餘為深色刺青調 CSS */
+:root{
+  --tt-bg:#0F0A0A;
+  --tt-card:#1B1212;
+  --tt-card2:#241818;
+  --tt-red:#B3261E;
+  --tt-gold:#D9A441;
+  --tt-gold-soft:#F0D49A;
+  --tt-text:#F4EBDD;
+  --tt-muted:#B9AA98;
+  --tt-line:rgba(217,164,65,.28);
+}
+
+/* 劇情頁：刺青概念圖慢推鏡 */
+body.tattoo-ver.story22{background:#0F0A0A}
+body.tattoo-ver .st-bgimg{transition:opacity 1.15s cubic-bezier(.22,1,.36,1), transform 14s ease-out;transform:scale(1.02);filter:contrast(1.04) saturate(1.02)}
+body.tattoo-ver .st-bgimg.on{transform:scale(1.09)}
+body.tattoo-ver .st-grade{background:linear-gradient(180deg, rgba(15,8,8,.74) 0%, rgba(15,8,8,.12) 26%, rgba(15,8,8,.24) 52%, rgba(15,8,8,.88) 78%, rgba(15,8,8,.97) 100%)}
+body.tattoo-ver .st-glow{background:radial-gradient(circle at 50% 42%, rgba(179,38,30,.14), transparent 62%)}
+body.tattoo-ver .st-storycard{background:rgba(22,13,12,.8);border:1px solid var(--tt-line);box-shadow:0 22px 54px rgba(0,0,0,.62), inset 0 0 0 1px rgba(217,164,65,.07)}
+body.tattoo-ver .st-eyebrow{color:var(--tt-gold)}
+body.tattoo-ver .st-title{color:#FBF1E2}
+
+/* 推購頁與結帳頁背景換成刺青羅盤圖 */
+body.tattoo-ver .of-bg-img{background-image:url('img/tattoo_03_qimen.jpg') !important;opacity:.26 !important;filter:none !important}
+body.tattoo-ver .of-bg-wrap{background:#0F0A0A}
+body.tattoo-ver.offer21, body.tattoo-ver.pay21{background:#0F0A0A}
+
+/* 其餘頁（核對、訂單查詢、付款結果、條款等）：原本白底，改為深色刺青調，不再出現白底 */
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21){
+  background-color:var(--tt-bg) !important;
+  background-image:linear-gradient(180deg, rgba(15,10,10,.86) 0%, rgba(15,10,10,.94) 60%, rgba(15,10,10,.97) 100%), url('img/tattoo_01_gate.jpg') !important;
+  background-size:cover !important;
+  background-position:center top !important;
+  background-attachment:fixed !important;
+  color:var(--tt-text) !important;
+}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .top{background:rgba(15,10,10,.9) !important;border-bottom:1px solid var(--tt-line) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .brand,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) h1,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) h2,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) h3{color:var(--tt-gold-soft) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .grp,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .help,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .done,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .next,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .sc,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .todo{background:rgba(27,18,18,.92) !important;border-color:var(--tt-line) !important;color:var(--tt-text) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .rw,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .tl,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .lg,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) p,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) li,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) td,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) dd,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) label,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .bb{color:var(--tt-text) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .rw{border-color:rgba(217,164,65,.16) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .rw.tot{background:rgba(179,38,30,.16) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .meta,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .note2,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .t-cap,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .d,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .lk,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .upd,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .muted,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .ft{color:var(--tt-muted) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .say2 .bb{background:rgba(36,24,24,.95) !important;border:1px solid var(--tt-line) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) input,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) select,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) textarea{background:#140E0E !important;color:var(--tt-text) !important;border-color:var(--tt-line) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .bar{background:rgba(15,10,10,.94) !important;border-top:1px solid var(--tt-line) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .btn.ghost{background:transparent !important;color:var(--tt-gold-soft) !important;border-color:var(--tt-line) !important}
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .pill,
+body.tattoo-ver:not(.story22):not(.offer21):not(.pay21) .lgchips a{background:rgba(36,24,24,.95) !important;color:var(--tt-gold-soft) !important;border-color:var(--tt-line) !important}
+
+/* 補：條款類清單卡、目錄列、付款完成頁區塊、核對頁同意列，維持深色刺青調 */
+body.tattoo-ver .lgs ol, body.tattoo-ver .lgs ul{background:rgba(27,18,18,.92) !important;border-color:var(--tt-line) !important}
+body.tattoo-ver .lgs li{border-color:rgba(217,164,65,.16) !important;color:var(--tt-text) !important}
+body.tattoo-ver .lgs a{color:var(--tt-gold-soft) !important}
+body.tattoo-ver .lgs h2 i{background:var(--tt-red) !important;color:#FFF4E6 !important}
+body.tattoo-ver .lgtoc2{background:rgba(15,10,10,.94) !important;border-bottom-color:var(--tt-line) !important}
+body.tattoo-ver .lgtoc2 a{background:rgba(36,24,24,.95) !important;color:var(--tt-gold-soft) !important;border-color:var(--tt-line) !important}
+body.tattoo-ver .lgtoc2 .sc{background:transparent !important;border-color:transparent !important}
+body.tattoo-ver .oi15{background:rgba(27,18,18,.92) !important;border:1px solid var(--tt-line) !important;color:var(--tt-text) !important}
+body.tattoo-ver .oi15 h3 small{color:var(--tt-muted) !important}
+body.tattoo-ver .qc8{background:rgba(179,38,30,.22) !important;color:#F6CFC6 !important;border:1px solid rgba(179,38,30,.5) !important}
+body.tattoo-ver label.agree, body.tattoo-ver .agree{background:rgba(27,18,18,.92) !important;color:var(--tt-text) !important}
+body.tattoo-ver .note2{background:rgba(36,24,24,.9) !important;color:var(--tt-text) !important}
+body.tattoo-ver .btn.off{background:linear-gradient(135deg,#E2BD72,#B88738) !important;color:#14100C !important}

@@ -1,0 +1,29 @@
+/* v5：次要頁沿用 v4 版面，標題改黑體、按鈕與主頁一致 */
+h1,h2,h3,.h1,.h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif!important;letter-spacing:.01em}
+.btn{border-radius:14px!important;min-height:52px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+input[type=checkbox]{min-width:26px;min-height:26px}
+
+/* v8：次要頁面同步新視覺 */
+:root{--bg:#FFFFFF;--card:#F4F3F1;--ink:#111;--ink2:#2E2E2E;--mute:#666;--line:#ECEAE6;--gold:#D7341B;--gold2:#B42A14;--red:#D7341B;--r:18px;--f:"Noto Sans TC","Noto Sans CJK TC","PingFang TC",sans-serif}
+body{background:#fff}
+h1{font-weight:900!important;letter-spacing:-.005em}
+.top{background:#fff;border-bottom:1px solid #F0EEEA}
+.grp{background:var(--card);border:0!important;border-radius:20px}
+.btn{border-radius:999px!important;font-weight:800}
+.status.ok{background:var(--gold)!important;color:#fff}
+.tl li.now .dot{border-color:var(--gold)!important}
+.qc8{display:inline-flex;align-items:center;gap:6px;background:#FFEEE9;color:#B42A14;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-top:10px}
+.qc8 i{width:8px;height:8px;border-radius:50%;background:#D7341B;animation:qc8 1.2s infinite}@keyframes qc8{50%{opacity:.25}}
+
+/* v18 設計系統（次頁） */
+.wrap{padding-left:20px!important;padding-right:20px!important}
+.btn{min-height:54px!important;height:auto!important;border-radius:16px!important;font-size:17px!important}
+a[href="privacy.html"],a[href="terms.html"],a[href="refund.html"]{display:inline-block;padding:12px 2px;margin:-12px 0}
+
+
+/* v19 規格 */
+:root{--v18:#C83B2B;--verm:#C83B2B;--c18:#222222;--g18:#A58A50;--ink:#222222}
+h1,.t-title{font-size:27px!important;font-weight:700!important}
+.btn{min-height:52px!important;border-radius:14px!important}
+.btn.sec,.btn.ghost{min-height:46px!important;border-radius:14px!important}

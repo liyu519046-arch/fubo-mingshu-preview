@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>核對你的資料｜玄樞閣</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700&display=swap"><link rel="stylesheet" href="assets/v4.css"><link rel="stylesheet" href="assets/v20-sec.css"><link rel="stylesheet" href="assets/v3-pages.css"><meta name="theme-color" content="#FFFFFF"><script src="assets/config.js"></script><script src="assets/v4.js"></script><script src="assets/v3-pages.js"></script><link rel="icon" href="assets/img/logo_official.png"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo_official.png" alt="玄樞閣">玄樞閣</a><span class="sp"></span><a class="lk" href="lookup.html">訂單查詢</a></div></header>
+<div class="wrap">
+ <div class="stepbar"><span class="on">聊聊</span><span class="on">試看</span><span class="on">付款</span><span class="">收書</span></div>
+ <div class="say2"><img class="av" src="assets/img/logo_official.png" alt="福伯"><div class="bb">資料再看一眼。生日差一天，盤就不一樣了。</div></div>
+ <div class="pgh" style="padding-top:0"><h1>核對你的資料</h1><p>福伯只照這些排盤，沒問題就往下。</p></div>
+ <div class="grp"><h3>生辰<a href="chat.html">修改</a></h3>
+  <div class="rw"><span>稱呼</span><b data-o="name"></b></div>
+  <div class="rw"><span>性別</span><b data-o="gender"></b></div>
+  <div class="rw"><span>出生</span><b id="bd"></b></div></div>
+ <div class="note2" id="unk" style="display:none">沒有時辰也能出書。之後查到時辰，到「補時辰」頁補上，福伯用完整四柱重新出一本。</div>
+ <div class="grp"><h3>近況<a href="chat.html">修改</a></h3>
+  <div class="rw"><span>感情</span><b data-o="love"></b></div>
+  <div class="rw"><span>工作</span><b data-o="job"></b></div></div>
+ <div class="grp"><h3>命書寄到<a href="pay.html">修改</a></h3>
+  <div class="rw"><span>Email</span><b data-o="email"></b></div></div>
+ <div class="grp"><h3>這張訂單</h3>
+  <div class="rw"><span>品項</span><b>玄樞閣完整命書・完整 29 頁精編</b></div>
+  <div class="rw"><span>交付</span><b>線上閱讀＋PDF，{{交付天數}}內</b></div>
+  <div class="rw tot"><span>結緣價（1/31 截止）</span><b>NT$990</b></div></div>
+ <label class="agree" id="agL"><input type="checkbox" id="ag"><span>我知道這本書是依我的生辰製作、以數位方式交付，書交付後不適用七天解除權。退款條件見<a href="refund.html">退款說明</a>。</span></label>
+ <div class="alert" id="agw"><b>！</b><span>先勾選上面這一項，才能前往付款。</span></div>
+ <div class="bar"><a class="btn off" id="go" href="pay.html">確認，前往付款</a><p class="meta"><a href="chat.html" style="color:inherit">回去修改</a></p></div>
+</div>
+<footer class="ft"><div class="wrap"><div><a href="lookup.html">訂單查詢</a><a href="addtime.html">補時辰</a><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款說明</a></div><div>玄樞閣・經營者 {{經營者名稱}}・統一編號 {{統一編號}}</div><div>客服 LINE @xuanshuge・Email {{客服Email}}・電話 {{客服電話}}</div><div>客服時間 {{客服時間}}・付款由綠界科技提供金流服務</div></div></footer>
+<script>
+(function(){var o=XS.getOrDemo();
+ document.getElementById('bd').textContent=o.y+' 年 '+o.m+' 月 '+o.d+' 日・'+(o.unknown?'時辰未定':o.hour);
+ if(o.unknown)document.getElementById('unk').style.display='block';
+ var a=document.getElementById('ag'),g=document.getElementById('go'),w=document.getElementById('agw'),L=document.getElementById('agL');
+ a.onchange=function(){g.classList.toggle('off',!a.checked);if(a.checked){w.classList.remove('on');XS.track('consent_digital_checked')}};
+ g.addEventListener('click',function(e){if(!a.checked){e.preventDefault();w.classList.add('on');L.classList.remove('shk');void L.offsetWidth;L.classList.add('shk')}},true);
+ g.style.pointerEvents='auto';})();
+</script>
+</body></html>

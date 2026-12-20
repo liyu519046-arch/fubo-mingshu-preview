@@ -1,0 +1,77 @@
+/* 玄樞閣・寫實深墨暖金（/tea-real/）：後段頁（核對、訂單查詢、付款結果、補時辰、條款等）由白底改為同風格深色，與開場、劇情、推購、結帳色調統一。只用既有圖當背景，不改文案、價格、流程、LOGO */
+/* 其餘頁（核對、訂單查詢、付款結果、條款等）：原本白底，改為深色調，不再出現白底 */
+body.real-ver:not(.story22):not(.offer21):not(.pay21){
+  background-color:#0E0B08 !important;
+  background-image:linear-gradient(180deg, rgba(14,11,8,.86) 0%, rgba(14,11,8,.94) 60%, rgba(14,11,8,.97) 100%), url('img/scene_act3_tea.jpg') !important;
+  background-size:cover !important;
+  background-position:center top !important;
+  background-attachment:fixed !important;
+  color:#FAF5EC !important;
+}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .top{background:rgba(14,11,8,.9) !important;border-bottom:1px solid rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .brand,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) h1,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) h2,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) h3{color:#F3D79C !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .grp,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .help,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .done,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .next,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .sc,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .todo{background:rgba(22,17,12,.92) !important;border-color:rgba(228,194,128,.28) !important;color:#FAF5EC !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .rw,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .tl,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .lg,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) p,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) li,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) td,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) dd,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) label,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .bb{color:#FAF5EC !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .rw{border-color:rgba(228,194,128,.16) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .rw.tot{background:rgba(179,38,30,.16) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .meta,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .note2,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .t-cap,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .d,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .lk,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .upd,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .muted,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .ft{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .say2 .bb{background:rgba(32,25,17,.95) !important;border:1px solid rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) input,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) select,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) textarea{background:#120E0A !important;color:#FAF5EC !important;border-color:rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .bar{background:rgba(14,11,8,.94) !important;border-top:1px solid rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .btn.ghost{background:transparent !important;color:#F3D79C !important;border-color:rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .pill,
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .lgchips a{background:rgba(32,25,17,.95) !important;color:#F3D79C !important;border-color:rgba(228,194,128,.28) !important}
+
+/* 補：條款類清單卡、目錄列、付款完成頁區塊、核對頁同意列，維持深色調 */
+body.real-ver .lgs ol, body.real-ver .lgs ul{background:rgba(22,17,12,.92) !important;border-color:rgba(228,194,128,.28) !important}
+body.real-ver .lgs li{border-color:rgba(228,194,128,.16) !important;color:#FAF5EC !important}
+body.real-ver .lgs a{color:#F3D79C !important}
+body.real-ver .lgs h2 i{background:179,38,30 !important;color:#FFF4E6 !important}
+body.real-ver .lgtoc2{background:rgba(14,11,8,.94) !important;border-bottom-color:rgba(228,194,128,.28) !important}
+body.real-ver .lgtoc2 a{background:rgba(32,25,17,.95) !important;color:#F3D79C !important;border-color:rgba(228,194,128,.28) !important}
+body.real-ver .lgtoc2 .sc{background:transparent !important;border-color:transparent !important}
+body.real-ver .oi15{background:rgba(22,17,12,.92) !important;border:1px solid rgba(228,194,128,.28) !important;color:#FAF5EC !important}
+body.real-ver .oi15 h3 small{color:#B9AC98 !important}
+body.real-ver .qc8{background:rgba(179,38,30,.22) !important;color:#F6CFC6 !important;border:1px solid rgba(179,38,30,.5) !important}
+body.real-ver label.agree, body.real-ver .agree{background:rgba(22,17,12,.92) !important;color:#FAF5EC !important}
+body.real-ver .note2{background:rgba(32,25,17,.9) !important;color:#FAF5EC !important}
+body.real-ver .btn.off{background:linear-gradient(135deg,#E2BD72,#B88738) !important;color:#14100C !important}
+
+/* 補：深色底上原本的深灰字（步驟列、欄位標籤、預計收到時間、進度說明、頁尾連結）改為淺色，確保看得清楚 */
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .stepbar span{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .stepbar span.on{color:#E4C280 !important;border-color:#E4C280 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .stepbar span:not(.on){border-top-color:rgba(228,194,128,.28) !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .fld > span, body.real-ver:not(.story22):not(.offer21):not(.pay21) label.fld span{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .rw span{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .rw b{color:#FAF5EC !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .eta, body.real-ver:not(.story22):not(.offer21):not(.pay21) .eta b, body.real-ver:not(.story22):not(.offer21):not(.pay21) .tl b, body.real-ver:not(.story22):not(.offer21):not(.pay21) .tl small, body.real-ver:not(.story22):not(.offer21):not(.pay21) .tl li, body.real-ver:not(.story22):not(.offer21):not(.pay21) small{color:#FAF5EC !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .tl small, body.real-ver:not(.story22):not(.offer21):not(.pay21) .eta{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .lnk, body.real-ver:not(.story22):not(.offer21):not(.pay21) a.lnk{color:#E4C280 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .help .t, body.real-ver:not(.story22):not(.offer21):not(.pay21) .help .d{color:#B9AC98 !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) .help .id{color:#FAF5EC !important}
+body.real-ver:not(.story22):not(.offer21):not(.pay21) input::placeholder{color:#B9AC98 !important;opacity:.8}
